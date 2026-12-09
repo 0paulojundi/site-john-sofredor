@@ -1,0 +1,76 @@
+/* ===== Tema John Sofredor: 2D chapado, sofá creme, cartela vermelha, balão rosa. Sem degradê nem brilho. ===== */
+.tema-sofa { --vermelho: #B03A2E; --rosa: #F4A6B8; --tinta: #0B1E38; --creme: #FFF8E8; --madeira: #8A6A3B; --brilho: rgba(20, 50, 90, .06); }
+.tema-sofa h1, .tema-sofa h2, .tema-sofa .logo, .tema-sofa .dias { font-family: Georgia, 'Times New Roman', serif; font-weight: 700; letter-spacing: -.01em; }
+.tema-sofa h3, .tema-sofa .preco strong, .tema-sofa .tarja b { font-family: Titulo, Inter, sans-serif; }
+.tema-sofa .tarja { background: var(--vermelho); color: var(--creme); }
+.tema-sofa .tarja b, .tema-sofa .tarja a { background: var(--creme); color: var(--vermelho); }
+.tema-sofa .barra { background: var(--tinta); }
+.tema-sofa .progresso { background: var(--vermelho); }
+.tema-sofa .alt { background: var(--bg2); }
+
+/* Topo chapado: parede azul, chão escuro, aspas boiando */
+.tema-sofa .hero { background: var(--bg); }
+.tema-sofa .chao { left: 0; right: 0; bottom: 0; height: 22%; background: #0F2747; border-top: 4px solid var(--tinta); }
+.tema-sofa .aspas { left: var(--x); top: var(--y); font: 700 3.4rem/1 Georgia, serif; color: rgba(255, 248, 232, .14); animation: aspas 6s ease-in-out infinite; animation-delay: calc(var(--t) * 1s); }
+@keyframes aspas { 0%, 100% { translate: 0 0; rotate: -6deg; } 50% { translate: 0 -14px; rotate: 6deg; } }
+.tema-sofa .eyebrow { background: var(--vermelho); color: var(--creme); border-radius: 4px; border: 2px solid var(--tinta); box-shadow: 3px 3px 0 var(--tinta); animation: cartela-pula 4s cubic-bezier(.2, .8, .2, 1) 1.2s infinite; }
+.tema-sofa .hero h1 em { color: var(--rosa); }
+
+/* Mascote: sofá com a almofada torta balançando, balão dela e cartela do episódio */
+.tema-sofa .mascote { width: 150px; left: -18px; bottom: 6px; }
+.tema-sofa .mascote svg { filter: drop-shadow(0 0 0 var(--tinta)); }
+.tema-sofa .mascote svg rect { stroke: var(--tinta); stroke-width: 2.5; }
+.tema-sofa .almofada { transform-box: fill-box; transform-origin: center bottom; animation: almofada 4s ease-in-out infinite; }
+@keyframes almofada { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-7deg) translateY(-2px); } 50% { transform: rotate(3deg); } }
+.tema-sofa .balao { position: absolute; left: 62%; bottom: 86%; width: max-content; max-width: 170px; background: var(--rosa); color: var(--tinta); font: 700 .82rem/1.25 Titulo, Inter, sans-serif; padding: 9px 12px; border: 2.5px solid var(--tinta); border-radius: 16px; transform-origin: 10% 100%; animation: balao 5s cubic-bezier(.2, .8, .2, 1) 1.4s infinite both; }
+.tema-sofa .balao::after { content: ''; position: absolute; left: 14px; bottom: -12px; border: 7px solid transparent; border-top: 9px solid var(--tinta); }
+@keyframes balao { 0% { scale: 0; opacity: 0; } 8% { scale: 1.06; opacity: 1; } 12%, 78% { scale: 1; opacity: 1; } 86%, 100% { scale: 0; opacity: 0; } }
+.tema-sofa .cartela { position: absolute; left: 4px; top: -18px; background: var(--vermelho); color: var(--creme); font: 700 .7rem/1 Titulo, Inter, sans-serif; letter-spacing: .08em; padding: 6px 9px; border: 2px solid var(--tinta); border-radius: 4px; animation: cartela-pula 4s cubic-bezier(.2, .8, .2, 1) 2s infinite; }
+@keyframes cartela-pula { 0%, 82%, 100% { translate: 0 0; } 88% { translate: 0 -8px; } 94% { translate: 0 0; } }
+.tema-sofa .phone { border: 3px solid var(--tinta); box-shadow: 6px 6px 0 var(--tinta); }
+
+/* Faixa: tarja vermelha com contorno */
+.tema-sofa .faixa { background: var(--vermelho); color: var(--creme); border-block: 3px solid var(--tinta); }
+.tema-sofa .faixa em { font-style: normal; color: var(--rosa); font-size: .7rem; }
+
+/* Títulos: cartela vermelha que entra com um pulo */
+.tema-sofa .kicker { background: var(--vermelho); color: var(--creme); padding: 6px 12px; border: 2px solid var(--tinta); border-radius: 4px; box-shadow: 3px 3px 0 var(--tinta); }
+.tema-sofa .kicker.in { animation: cartela-entra .5s cubic-bezier(.34, 1.56, .64, 1) both; }
+@keyframes cartela-entra { from { translate: 0 -16px; rotate: -6deg; } to { translate: 0 0; rotate: -2deg; } }
+.tema-sofa section h2::after { width: 90px; height: 6px; background: var(--rosa); border-radius: 6px; border: 2px solid var(--tinta); }
+
+/* Botões chapados com sombra dura */
+.tema-sofa .btn { background: var(--vermelho); color: var(--creme); border: 2.5px solid var(--tinta); border-radius: 12px; box-shadow: 5px 5px 0 var(--tinta); }
+.tema-sofa .btn::after { background: linear-gradient(110deg, transparent 40%, rgba(255, 248, 232, .25) 50%, transparent 60%); }
+.tema-sofa .btn:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--tinta); }
+.tema-sofa .h-cta .btn { animation: sofa-chama 3s ease-in-out infinite; }
+@keyframes sofa-chama { 0%, 85%, 100% { rotate: 0deg; } 89% { rotate: -2.5deg; } 93% { rotate: 2.5deg; } 97% { rotate: 0deg; } }
+
+/* Produtos: cartões creme com contorno de desenho */
+.tema-sofa .card { background: var(--creme); color: var(--bg); border: 3px solid var(--tinta); border-radius: 18px; box-shadow: 8px 8px 0 var(--tinta); }
+.tema-sofa .card.destaque { border-color: var(--tinta); box-shadow: 8px 8px 0 var(--vermelho), 8px 8px 0 3px var(--tinta); }
+.tema-sofa .card .resumo, .tema-sofa .card .preco em, .tema-sofa .card .mini, .tema-sofa .card .preco s { color: #4A5D7A; }
+.tema-sofa .card .num { color: var(--vermelho); }
+.tema-sofa .card .num::before { content: 'Episódio · '; }
+.tema-sofa .card .preco strong { color: var(--vermelho); }
+.tema-sofa .card li::before, .tema-sofa .pontos li::before { content: '♥'; color: var(--vermelho); }
+.tema-sofa .selo { background: var(--rosa); color: var(--tinta); border: 2px solid var(--tinta); border-radius: 14px; rotate: -4deg; }
+.tema-sofa .off { background: var(--vermelho); border: 2px solid var(--tinta); }
+
+/* Passos e demais blocos no mesmo traço */
+.tema-sofa .passo, .tema-sofa .duas > div, .tema-sofa details { border: 3px solid var(--tinta); box-shadow: 5px 5px 0 var(--tinta); }
+.tema-sofa .passo .n { background: var(--vermelho); color: var(--creme); border: 2px solid var(--tinta); border-radius: 4px; rotate: -3deg; }
+.tema-sofa .passo.in .n { animation: cartela-entra .5s cubic-bezier(.34, 1.56, .64, 1) calc(var(--d) * .12s + .2s) both; }
+.tema-sofa .duas > div:first-child { background: var(--creme); color: var(--bg); }
+.tema-sofa .duas > div:first-child ul { color: #4A5D7A; }
+.tema-sofa .garantia { border: 3px solid var(--tinta); box-shadow: 8px 8px 0 var(--tinta); }
+.tema-sofa details[open] { background: var(--creme); color: var(--bg); }
+.tema-sofa details[open] p { color: #4A5D7A; }
+.tema-sofa details[open] summary::after { color: var(--vermelho); }
+.tema-sofa .pop-caixa { border: 3px solid var(--tinta); box-shadow: 8px 8px 0 var(--tinta); }
+.tema-sofa .assina-ico .almofada { transform-box: fill-box; transform-origin: center bottom; animation: almofada 4s ease-in-out infinite; }
+
+@media (min-width: 760px) {
+  .tema-sofa .mascote { width: 170px; left: -80px; bottom: 20px; }
+  .tema-sofa .h-phones .aviso-ilustra { padding-left: 90px; }
+}
